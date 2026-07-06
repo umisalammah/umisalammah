@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Resmi Desa Sukamaju</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Library untuk Animasi Scroll -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            overflow-x: hidden;
+        }
+
+        /* --- ANIMASI BACKGROUND (CSS KEYFRAMES) --- */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        nav .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2ecc71;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #2ecc71;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1516257984-b1b4d707412e?ixlib=rb-4.0.3') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            margin-bottom: 20px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .hero .btn {
+            padding: 12px 30px;
+            background: #2ecc71;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+            transition: 0.3s;
+        }
+
+        .hero .btn:hover {
+            background: #27ae60;
+        }
+
+        /* --- FEATURES / LAYANAN --- */
+        .services {
+            padding: 100px 50px;
+            text-align: center;
+        }
+
+        .services h2 {
+            font-size: 36px;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .services h2::after {
+            content: '';
+            width: 100px;
+            height: 4px;
+            background: #2ecc71;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            cursor: pointer;
+        }
+
+        /* Efek Animasi Hover Tradisional yang Interaktif */
+        .card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(46, 204, 113, 0.2);
+            border-bottom: 5px solid #2ecc71;
+        }
+
+        .card i {
+            font-size: 50px;
+            color: #2ecc71;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .card:hover i {
+            transform: rotateY(180deg);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo"><i class="fa-solidfa-mountain-sun"></i> Desa Sukamaju</div>
+        <ul>
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#layanan">Layanan</a></li>
+            <li><a href="#berita">Berita</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <h1 data-aos="fade-down" data-aos-duration="1500">Selamat Datang di Desa Sukamaju</h1>
+        <p data-aos="fade-up" data-aos-duration="1500" data-aos-delay="300">Asri, Digital, dan Sejahtera. Berkomitmen memberikan pelayanan terbaik untuk seluruh warga.</p>
+        <a href="#layanan" class="btn" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="600">Jelajahi Desa</a>
+    </section>
+
+    <!-- LAYANAN SECTION -->
+    <section class="services" id="layanan">
+        <h2 data-aos="fade-up">Layanan Digital Desa</h2>
+        
+        <div class="card-container">
+            <!-- Kartu 1 -->
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fa-solid fa-id-card"></i>
+                <h3>Administrasi Online</h3>
+                <p>Urus surat pengantar, KK, dan KTP jadi lebih cepat tanpa antre.</p>
+            </div>
+            
+            <!-- Kartu 2 -->
+            <div class="card" data-aos="fade-up" data-aos-delay="400">
+                <i class="fa-solid fa-bullhorn"></i>
+                <h3>Pusat Pengaduan</h3>
+                <p>Laporkan masalah infrastruktur atau sosial langsung ke kepala desa.</p>
+            </div>
+
+            <!-- Kartu 3 -->
+            <div class="card" data-aos="fade-up" data-aos-delay="600">
+                <i class="fa-solid fa-store"></i>
+                <h3>UMKM Desa</h3>
+                <p>Dukung produk lokal buatan warga desa Sukamaju secara online.</p>
+            </div>
+
+            <!-- Kartu 4 -->
+            <div class="card" data-aos="fade-up" data-aos-delay="800">
+                <i class="fa-solid fa-chart-line"></i>
+                <h3>Transparansi Dana</h3>
+                <p>Pantau penggunaan dana desa secara terbuka dan akuntabel.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Pemerintah Desa Sukamaju. All Rights Reserved.</p>
+    </footer>
+
+    <!-- AOS JS Library untuk mengaktifkan animasi scroll -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inisialisasi Animasi
+        AOS.init({
+            once: false, // Animasi akan mengulang setiap kali di-scroll ke atas/bawah
+            duration: 1000,
+        });
+    </script>
+</body>
+</html>
